@@ -1,7 +1,3 @@
----
-
-### 3. `ARCHITECTURE.md`
-```markdown
 # Algorithmic & Telemetry Specification
 
 This document details the mathematical formulations and streaming protocols implemented across `detector.py`, `tracker.py`, `arbitration.py`, `renderer.py`, and `cockpit.js`.
