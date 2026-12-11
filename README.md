@@ -1,4 +1,3 @@
-```markdown
 # RoadSense ADAS | Contextual Hazard Arbitration Cockpit
 
 **Author:** Void / Mitadru Karmakar
