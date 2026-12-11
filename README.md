@@ -5,7 +5,7 @@
 ---
 
 ## 🚀 Overview
-**RoadSense ADAS** is a real-time monocular Advanced Driver Assistance System designed for unstructured Indian traffic. It combines 8-class object detection (YOLO / TensorRT 11 FP16), tri-regime monocular depth estimation, Dual-EMA spatial tracking with least-squares velocity estimation, the **Contextual Hazard Arbitration Module (CHAM)**, a 30 m top-down ego-corridor radar HUD, and zero-lag browser camera ingestion supporting local PC webcams (including external USB webcams) and mobile phone dashcams.
+**RoadSense ADAS** is a real-time monocular Advanced Driver Assistance System designed for unstructured Indian traffic. It combines 8-class object detection (YOLO / TensorRT 11 FP16), tri-regime monocular depth estimation, Dual-EMA spatial tracking with least-squares velocity estimation, the **Contextual Hazard Arbitration Module (CHAM)**, a 30 m top-down ego-corridor radar HUD, and zero-lag browser camera ingestion supporting local PC webcams (including external USB webcams) and mobile phone dashcams. *(See [Algorithmic & Telemetry Specification](ARCHITECTURE.md) and [Model Weights & Large Files Guide](MODELS.md)).*
 
 ---
 
@@ -30,9 +30,10 @@
 ---
 
 ## 3. Modular Backend & Frontend Architecture (VS Code Workspace)
+*(For complete mathematical formulations, CHAM arbitration equations, and dormant DGC/DGI diagnostic instructions, see [`ARCHITECTURE.md`](ARCHITECTURE.md)).*
 
 ### 🖥️ Backend (`app.py` + Modular Engine)
-* **`config.py`:** Centralizes camera geometry (`f = 720 px`, `H = 1.45 m`, `horizon = 0.46H`, `W_ego = 1.65 m`, range `1.8–55.0 m`, lateral `±12.0 m`), CHAM weights, and an optional comment toggle (`ENABLE_DGC`) for Dual-Geometry Consistency (DGI) metrics.
+* **`config.py`:** Centralizes camera geometry (`f = 720 px`, `H = 1.45 m`, `horizon = 0.46H`, `W_ego = 1.65 m`, range `1.8–55.0 m`, lateral `±12.0 m`), CHAM weights, and an optional comment toggle (`ENABLE_DGC`) for Dual-Geometry Consistency (DGI) metrics (see [`ARCHITECTURE.md`](ARCHITECTURE.md)).
 * **`detector.py` (`ObjectDetector`):** Automatically prioritizes the compiled TensorRT GPU engine (`best.engine`), falling back to PyTorch CUDA FP16, ONNX Runtime, or OpenVINO CPU. Masks out the ego-vehicle hood (`ny2 >= 0.93`), applies confidence-ordered NMS and nested containment merging (`>= 0.78`), and suppresses rider-on-two-wheeler pedestrian artifacts.
 * **`tracker.py` (`SpatialTracker`):**
   * Computes real-world longitudinal depth ($z$) via tri-regime optical-scale and ground-plane homography fusion, plus lateral offset ($x$).
@@ -48,6 +49,7 @@
 * **Hardened Hardware Isolation & USB Webcam Picker:** Automatically isolates PC vs. mobile camera controls and provides a live webcam selector (`#cameraSelect`) supporting built-in laptop cameras and external USB webcams (such as HP w200) with automatic un-mirroring for road-facing cameras.
 * **Binary Video & Hardware `<video>` Camera HUD:** Decodes video streams off the main thread via `createImageBitmap()`, renders live camera feeds directly in a hardware-accelerated `<video>` element with an unthrottled transparent HUD `<canvas>`, and measures true sensor FPS via W3C `requestVideoFrameCallback()` alongside live AI Hz.
 * **Dynamic HUD & 30 m Ego-Corridor Radar:** Renders threat-tier corner brackets (Red = Critical, Orange = High, Amber = Caution, Cyan = Low), directional audio-visual alerts, and a semicircular 30 m ego-corridor radar projection.
+* **Dormant DGC Diagnostic Layer:** Uncommenting `ENABLE_DGC: bool = True` in `config.py` awakens Module #5 in the System Specification modal, live `DGI` / `Conf %` HUD readouts, and four `dgc_*` CSV benchmark columns (see [`ARCHITECTURE.md`](ARCHITECTURE.md)).
 
 ---
 
