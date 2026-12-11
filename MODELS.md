@@ -16,7 +16,6 @@ Download the required model files from the Google Drive repository:
    ```powershell
    python -c "from ultralytics import YOLO; YOLO('best.pt').export(format='engine', imgsz=640, quantize=16, device=0)"
 4. **Verify Structure:** Ensure your local workspace matches this configuration before launching:
-
 ```adas-project/
 ├── app.py                  <-- (FastAPI server & WebSocket pipelines)
 ├── arbitration.py          <-- (Contextual Hazard Arbitration Module)
@@ -37,4 +36,4 @@ Download the required model files from the Google Drive repository:
 │   └── js/
 │       └── cockpit.js      <-- (Binary video decoder, camera HUD & radar)
 └── templates/
-    └── index.html          <-- (Main cockpit UI)```
+    └── index.html          <-- (Main cockpit UI)
