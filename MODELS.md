@@ -1,29 +1,17 @@
 # Model Weights & Large Files
 
-Due to GitHub's strict file size limits, large model artifacts, raw training weights, and compiled runtime engines (such as `best.engine`) are hosted externally.
+Due to GitHub's file size limits, trained model checkpoints and compiled TensorRT engines (`best.pt` and `best.engine`) are hosted externally.
 
-You can access and download all required large files from the official Google Drive repository:
+Download the required model files from the Google Drive repository:
 
-👉 **[Download Large Files & Models (Google Drive)](https://drive.google.com/drive/folders/1z-5atlzDQsm5Sv25egvtrrqg3YRIArFQ)**
+👉 **[Download Model Weights & Engines (Google Drive)](https://drive.google.com/drive/folders/1z-5atlzDQsm5Sv25egvtrrqg3YRIArFQ)**
 
 ---
 
-### Setup Instructions
+## Setup Instructions
 
-1. **Download Artifacts:** Open the Google Drive link above and download the necessary model weights or compiled engines (`best.pt`, `best.onnx`, or `best.engine`).
-2. **Place in Project:** Move the downloaded files directly into your local workspace inside the root **`adas-web-system/`** folder.
-3. **Verify Structure:** Ensure your local workspace matches this configuration before launching:
-   ```text
-   adas-web-system/
-   ├── app.py
-   ├── best.engine          <-- (Place downloaded engine here)
-   ├── classes.json
-   ├── convert.py
-   ├── hole.html            <-- (Secret portal target)
-   ├── leberch-space-440026.mp3 <-- (Space audio asset)
-   ├── requirments.txt
-   ├── run.bat
-   ├── processed/
-   ├── uploads/
-   └── templates/
-       └── index.html       <-- (Main cockpit UI)
+1. **Download Artifacts:** Open the Google Drive link above and download `best.pt` (and `best.engine` if running on a matching NVIDIA RTX 3050 GPU with TensorRT 11).
+2. **Place in Project Root:** Move the downloaded files directly into the root **`adas-project/`** folder.
+3. **Compile TensorRT Engine Locally (Recommended):** TensorRT `.engine` files are tied to the exact GPU architecture and TensorRT version. To compile an optimized mixed-precision FP16 engine from `best.pt` on your own NVIDIA GPU, run:
+   ```powershell
+   python -c "from ultralytics import YOLO; YOLO('best.pt').export(format='engine', imgsz=640, quantize=16, device=0)"
